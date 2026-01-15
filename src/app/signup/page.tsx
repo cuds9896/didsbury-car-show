@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import supabase from "../../../supabase-client";
 import { ToastContainer, toast } from "react-toastify";
 import emailjs from "@emailjs/browser";
@@ -14,6 +14,7 @@ interface formType {
 }
 
 const SignUpForm = () => {
+  const [formSubmitted, setFormSubmitted] = useState(false);
   const sendForm = async (formData: formType) => {
     try {
       await supabase
@@ -35,6 +36,7 @@ const SignUpForm = () => {
               return;
             }
           }
+          setFormSubmitted(true);
           toast.success("Registered successfully!");
           sendEmailConfirmation(formData);
         });
@@ -45,7 +47,6 @@ const SignUpForm = () => {
   };
 
   const sendEmailConfirmation = async (formData: formType) => {
-    console.log(process.env.EMAILJS_PUBLIC_KEY);
     emailjs
       .send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
@@ -58,10 +59,10 @@ const SignUpForm = () => {
       )
       .then(
         (result) => {
-          console.log(result);
+          console.log("Email successfully sent!", result.status, result.text);
         },
         (error) => {
-          console.log(error);
+          console.error(error);
         }
       );
   };
@@ -78,125 +79,134 @@ const SignUpForm = () => {
 
   return (
     <div className="flex flex-col items-center min-h-screen py-12 bg-neutral-300">
-      <div className="w-full max-w-3xl px-4">
-        <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">
-          Sign Up
-        </h1>
-        <span className="block mb-8 text-gray-700 text-center">
-          If you would like to show your car, please enter your details into the
-          form below. If you are part of a club stand, please include your club
-          name in the relevant field and add the number of cars in the notes
-          section.
-        </span>
+      {!formSubmitted && (
+        <div className="w-full max-w-3xl px-4">
+          <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">
+            Sign Up
+          </h1>
+          <span className="block mb-8 text-gray-700 text-center">
+            If you would like to show your car, please enter your details into
+            the form below. If you are part of a club stand, please include your
+            club name in the relevant field and add the number of cars in the
+            notes section.
+          </span>
 
-        <form
-          onSubmit={handleSubmit}
-          className="mx-auto bg-neutral-200 p-8 rounded-xl shadow-lg"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
+          <form
+            onSubmit={handleSubmit}
+            className="mx-auto bg-neutral-200 p-8 rounded-xl shadow-lg"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="firstName"
+                  className="block text-sm font-medium text-gray-700"
+                >
+                  First Name
+                </label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  required
+                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="surname"
+                  className="block text-sm font-medium text-gray-700"
+                >
+                  Surname
+                </label>
+                <input
+                  type="surname"
+                  id="surname"
+                  name="surname"
+                  required
+                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4">
               <label
-                htmlFor="firstName"
+                htmlFor="email"
                 className="block text-sm font-medium text-gray-700"
               >
-                First Name
+                Email Address
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              />
+            </div>
+
+            <div className="mt-4">
+              <label
+                htmlFor="carMakeModel"
+                className="block text-sm font-medium text-gray-700"
+              >
+                Car Make &amp; Model
               </label>
               <input
                 type="text"
-                id="firstName"
-                name="firstName"
+                id="carMakeModel"
+                name="carMakeModel"
                 required
                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
               />
             </div>
 
-            <div>
+            <div className="mt-4">
               <label
-                htmlFor="surname"
+                htmlFor="club"
                 className="block text-sm font-medium text-gray-700"
               >
-                Surname
+                Club (if applicable)
               </label>
               <input
-                type="surname"
-                id="surname"
-                name="surname"
-                required
+                type="text"
+                id="club"
+                name="club"
                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
               />
             </div>
-          </div>
 
-          <div className="mt-4">
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
+            <div className="mt-4">
+              <label
+                htmlFor="notes"
+                className="block text-sm font-medium text-gray-700"
+              >
+                Additional Notes / Requests
+              </label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows={4}
+                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="mt-6 w-full inline-flex justify-center items-center gap-2 bg-amber-400 hover:bg-amber-500 text-white font-semibold py-3 rounded-lg shadow"
             >
-              Email Address
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
-            />
-          </div>
-
-          <div className="mt-4">
-            <label
-              htmlFor="carMakeModel"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Car Make &amp; Model
-            </label>
-            <input
-              type="text"
-              id="carMakeModel"
-              name="carMakeModel"
-              required
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
-            />
-          </div>
-
-          <div className="mt-4">
-            <label
-              htmlFor="club"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Club (if applicable)
-            </label>
-            <input
-              type="text"
-              id="club"
-              name="club"
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
-            />
-          </div>
-
-          <div className="mt-4">
-            <label
-              htmlFor="notes"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Additional Notes / Requests
-            </label>
-            <textarea
-              id="notes"
-              name="notes"
-              rows={4}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="mt-6 w-full inline-flex justify-center items-center gap-2 bg-amber-400 hover:bg-amber-500 text-white font-semibold py-3 rounded-lg shadow"
-          >
-            Submit
-          </button>
-        </form>
-      </div>
+              Submit
+            </button>
+          </form>
+        </div>
+      )}
+      {formSubmitted && (
+        <div className="w-full max-w-3xl px-4 text-center">
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">
+            Thank you for registering!
+          </h2>
+        </div>
+      )}
       <ToastContainer position="bottom-right" />
     </div>
   );

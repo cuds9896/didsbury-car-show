@@ -12,7 +12,6 @@ const Navbar = () => {
   const handleBreadcrumbToggle = (toggled: boolean) => {
     setMenuOpened(toggled);
     dispatch(setBurgerMenu(toggled));
-    console.log(toggled);
   };
   return (
     <>
