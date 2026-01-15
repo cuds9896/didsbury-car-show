@@ -1,0 +1,46 @@
+"use client";
+import React, { useState } from "react";
+import { Rotate as Hamburger } from "hamburger-react";
+import Image from "next/image";
+import { setBurgerMenu } from "@/store/UI";
+import { useDispatch } from "react-redux";
+import Link from "next/link";
+
+const Navbar = () => {
+  const dispatch = useDispatch();
+  const [menuOpened, setMenuOpened] = useState(false);
+  const handleBreadcrumbToggle = (toggled: boolean) => {
+    setMenuOpened(toggled);
+    dispatch(setBurgerMenu(toggled));
+    console.log(toggled);
+  };
+  return (
+    <>
+      <div className="w-full h-20 bg-neutral-300 fixed top-0 z-20">
+        <div className="container mx-auto px-4 h-full">
+          <div className="flex justify-between items-center h-full">
+            <Link href="/" className="text-white text-2xl font-bold">
+              <Image
+                className="dark:invert"
+                src="/logo.jpg"
+                alt="Didsbury car show logo"
+                width={80}
+                height={80}
+              />
+            </Link>
+            <div className="text-2xl">Didsbury Car Show</div>
+            <Hamburger toggled={menuOpened} onToggle={handleBreadcrumbToggle} />
+          </div>
+        </div>
+        <div className="w-full">
+          <div className="flex-1 h-2 bg-amber-400 border-b-neutral-50W"></div>
+          <div className="flex-1 h-2 bg-orange-400 border-b-neutral-50"></div>
+          <div className="flex-1 h-2 bg-red-600 border-b-neutral-50"></div>
+          <div className="flex-1 h-2 bg-amber-950 border-b-neutral-50"></div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Navbar;
