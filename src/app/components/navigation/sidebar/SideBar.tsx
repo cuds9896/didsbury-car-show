@@ -1,15 +1,16 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 
 interface SidebarProps {
   className: string;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ className }) => {
+export default function Sidebar({ className, ...props }: SidebarProps) {
   return (
     <div
       className={`fixed w-34 ml-auto right-0 top-20 z-50 flex-row ${className}`}
+      {...props}
     >
       <div className="relative h-8 w-8 bg-neutral-300 z-5">
         <svg viewBox="0 0 40 40">
@@ -61,6 +62,4 @@ const Sidebar: React.FC<SidebarProps> = ({ className }) => {
       </div>
     </div>
   );
-};
-
-export default Sidebar;
+}

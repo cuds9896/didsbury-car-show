@@ -3,8 +3,8 @@
 import store from "@/store";
 import { ReactNode } from "react";
 import { Provider, useSelector } from "react-redux";
-import Navbar from "./components/navigation/navbar/page";
-import Sidebar from "./components/navigation/sidebar/page";
+import Navbar from "./components/navigation/navbar/NavBar";
+import Sidebar from "./components/navigation/sidebar/SideBar";
 import { UIStore } from "@/types/store/UIStore";
 import { StoreInterfaces } from "@/types/store/StoreInterfaces";
 

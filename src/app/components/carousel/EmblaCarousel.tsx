@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { carouselUrls } from "@/app/constants/carouselUrls";
 import { EmblaOptionsType } from "embla-carousel";

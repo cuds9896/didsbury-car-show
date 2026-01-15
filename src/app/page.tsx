@@ -1,9 +1,9 @@
 "use client";
-import React, { useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import EmblaCarousel from "./components/carousel/EmblaCarousel";
 
-export default function Home() {
+const Home = () => {
   return (
     <div className="flex flex-col items-center justify-start min-h-screen pt-8 bg-neutral-300">
       <h1 className="m-8 text-4xl font-bold">Didsbury car show</h1>
@@ -18,4 +18,6 @@ export default function Home() {
       </p>
     </div>
   );
-}
+};
+
+export default Home;
