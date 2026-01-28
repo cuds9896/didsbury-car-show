@@ -1,6 +1,5 @@
-import React from "react";
+import React, { Suspense } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { carouselUrls } from "@/app/constants/carouselUrls";
 import { EmblaOptionsType } from "embla-carousel";
 import Image from "next/image";
 import {
@@ -8,19 +7,18 @@ import {
   PrevButton,
   usePrevNextButtons,
 } from "./EmblaCarouselArrowButtons";
-import { DotButton, useDotButton } from "./EmblaCarouselDotButtons";
 import "@/css/embla.css";
+import Loading from "./Loading";
 
 type PropType = {
   options?: EmblaOptionsType;
+  urls?: string[];
 };
 
 const EmblaCarousel: React.FC<PropType> = (props) => {
   const { options } = props;
+  const urls = props.urls;
   const [emblaRef, emblaApi] = useEmblaCarousel(options);
-
-  const { selectedIndex, scrollSnaps, onDotButtonClick } =
-    useDotButton(emblaApi);
 
   const {
     prevBtnDisabled,
@@ -30,21 +28,23 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
   } = usePrevNextButtons(emblaApi);
 
   return (
-    <section className="embla">
-      <div className="embla__viewport overflow-hidden" ref={emblaRef}>
+    <div className="embla">
+      <div className="embla__viewport" ref={emblaRef}>
         <div className="embla__container flex">
-          {carouselUrls.map((url, index) => (
-            <div className="embla__slide flex-[0_0_100%]" key={index}>
-              <Image
-                className="p-2"
-                key={index}
-                src={url}
-                alt={"Carousel image " + index}
-                width={800}
-                height={600}
-              ></Image>
-            </div>
-          ))}
+          {urls &&
+            urls.map((url, index) => (
+              <div className="embla__slide" key={index}>
+                <Suspense fallback={<Loading />}>
+                  <Image
+                    key={index}
+                    src={url}
+                    alt={"Carousel image " + index}
+                    width={403}
+                    height={227}
+                  ></Image>
+                </Suspense>
+              </div>
+            ))}
         </div>
       </div>
 
@@ -53,20 +53,8 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
           <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
           <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
         </div>
-
-        <div className="embla__dots">
-          {scrollSnaps.map((_, index) => (
-            <DotButton
-              key={index}
-              onClick={() => onDotButtonClick(index)}
-              className={"embla__dot".concat(
-                index === selectedIndex ? " embla__dot--selected" : ""
-              )}
-            />
-          ))}
-        </div>
       </div>
-    </section>
+    </div>
   );
 };
 

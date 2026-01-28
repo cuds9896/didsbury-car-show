@@ -15,19 +15,21 @@ const Navbar = () => {
   };
   return (
     <>
-      <div className="w-full h-20 bg-neutral-300 fixed top-0 z-20">
+      <div className="w-full h-20 bg-neutral-300 fixed top-0 z-20 max-w-screen">
         <div className="container mx-auto px-4 h-full">
           <div className="flex justify-between items-center h-full">
             <Link href="/" className="text-white text-2xl font-bold">
               <Image
                 className="dark:invert"
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="Didsbury car show logo"
                 width={80}
                 height={80}
               />
             </Link>
-            <div className="text-2xl">Didsbury Car Show</div>
+            <div className="hidden text-2xl sm:block font-bold">
+              Didsbury Car Show
+            </div>
             <Hamburger toggled={menuOpened} onToggle={handleBreadcrumbToggle} />
           </div>
         </div>

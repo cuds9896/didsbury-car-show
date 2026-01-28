@@ -36,6 +36,12 @@ const SignUpForm = () => {
               return;
             }
           }
+          if (response.status != 400) {
+            toast.error(
+              "There was an error submitting the form. Please try again."
+            );
+            return;
+          }
           setFormSubmitted(true);
           toast.success("Registered successfully!");
           sendEmailConfirmation(formData);

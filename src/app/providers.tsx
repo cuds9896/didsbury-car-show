@@ -18,7 +18,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
   function MainContent({ children }: { children: ReactNode }) {
     const showBurgerMenu: UIStore["showBurgerMenu"] = useSelector(
-      (state: StoreInterfaces) => state.ui.showBurgerMenu
+      (state: StoreInterfaces) => state.ui.showBurgerMenu,
     );
     return (
       <>
@@ -28,7 +28,7 @@ export function Providers({ children }: { children: ReactNode }) {
             showBurgerMenu ? "translate-x-0" : "translate-x-40"
           }`}
         />
-        <div className="mt-28">{children}</div>
+        <div className="mt-28 w-full">{children}</div>
       </>
     );
   }
