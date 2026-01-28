@@ -38,7 +38,7 @@ const SignUpForm = () => {
           }
           if (response.status != 400) {
             toast.error(
-              "There was an error submitting the form. Please try again."
+              "There was an error submitting the form. Please try again.",
             );
             return;
           }
@@ -48,6 +48,7 @@ const SignUpForm = () => {
         });
     } catch (error) {
       toast.error("There was an error submitting the form. Please try again.");
+      console.error("Error submitting form:", error);
       return;
     }
   };
@@ -61,7 +62,7 @@ const SignUpForm = () => {
           name: formData.firstName,
           email: formData.email,
         },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
       )
       .then(
         (result) => {
@@ -69,7 +70,7 @@ const SignUpForm = () => {
         },
         (error) => {
           console.error(error);
-        }
+        },
       );
   };
 

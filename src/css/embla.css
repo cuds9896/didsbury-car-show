@@ -31,15 +31,14 @@
   user-select: none;
 }
 .embla__controls {
-  display: grid;
-  grid-template-columns: auto;
-  justify-content: end;
+  display: flex;
+  justify-content: space-between;
   gap: 1.2rem;
 }
 .embla__buttons {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
   gap: 0.6rem;
+  justify-content: space-between;
   align-items: center;
   width: 100%;
 }

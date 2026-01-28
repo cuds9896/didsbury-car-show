@@ -1,5 +1,4 @@
 // app/api/images/route.ts
-import { NextResponse } from "next/server";
 import {
   GetObjectCommand,
   ListObjectsV2Command,
@@ -19,7 +18,11 @@ const s3 = new S3Client({
   region: process.env.NEXT_PUBLIC_AWS_REGION,
 });
 
-export async function getCarShowImages(): Promise<ResponseData> {
+export async function GET() {
+  return Response.json(await getCarShowImages());
+}
+
+async function getCarShowImages(): Promise<ResponseData> {
   try {
     const command = new ListObjectsV2Command({
       Bucket: process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME!,
@@ -32,7 +35,6 @@ export async function getCarShowImages(): Promise<ResponseData> {
     }
 
     const responseContents = response.Contents;
-    console.log("S3 Bucket Contents:", responseContents);
     const urls: string[] = await Promise.all(
       responseContents.map(async (item) => {
         const getObjectParams = {

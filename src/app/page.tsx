@@ -3,14 +3,15 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import EmblaCarousel from "./components/carousel/EmblaCarousel";
 import Image from "next/image";
-import { getCarShowImages } from "./api/images/route";
 
 const Home = () => {
   const [urls, setUrls] = React.useState<string[]>([]);
   useEffect(() => {
-    getCarShowImages().then((data) => {
-      setUrls(data.urls);
-    });
+    fetch("/api/images/")
+      .then((res) => res.json())
+      .then((data) => {
+        setUrls(data.urls);
+      });
   }, []);
 
   return (
@@ -23,14 +24,14 @@ const Home = () => {
         </Link>
         <div className="flex md:flex-row flex-col mt-8 gap-2 max-w-full">
           <p className="rounded-lg bg-neutral-200 text-justify p-4 md:min-w-80">
-            Welcome to Didsbury car show! Join us for an exciting event
+            {`Welcome to Didsbury car show! Join us for an exciting event
             showcasing a diverse range of vehicles, from classic cars to modern
             marvels. Whether you're a car enthusiast or just looking for a fun
             day out, there's something for everyone. Don't miss out on the
             chance to enjoy a day filled with excitement in aid of North West
-            Air Ambulance. We look forward to seeing you there!
+            Air Ambulance. We look forward to seeing you there!`}
           </p>
-          <div className="rounded-lg bg-neutral-200 py-4">
+          <div className="flex rounded-lg bg-neutral-200 py-4 items-center justify-center">
             <EmblaCarousel options={{ loop: true }} urls={urls} />
           </div>
         </div>
@@ -50,12 +51,12 @@ const Home = () => {
             ></Image>
           </div>
           <p className="text-justify m-auto">
-            Proudly supporting North West Air Ambulance and Manchester Blood
+            {`Proudly supporting North West Air Ambulance and Manchester Blood
             Bikes. Our car show brings the community together to celebrate great
             cars while making a real difference. Every visit helps fund
             life-saving emergency transport and vital medical deliveries across
             our region. Join us and support the heroes who are there when it
-            matters most.
+            matters most.`}
           </p>
         </div>
         <div className="mt-2 p-2 rounded-lg bg-neutral-200 full text-center m-auto">
