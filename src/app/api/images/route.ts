@@ -12,10 +12,10 @@ type ResponseData = {
 
 const s3 = new S3Client({
   credentials: {
-    accessKeyId: process.env.NEXT_PUBLIC_AWS_ACCESS_KEY_ID!,
-    secretAccessKey: process.env.NEXT_PUBLIC_AWS_SECRET_ACCESS_KEY!,
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
   },
-  region: process.env.NEXT_PUBLIC_AWS_REGION,
+  region: process.env.AWS_REGION,
 });
 
 export async function GET() {
@@ -25,7 +25,7 @@ export async function GET() {
 async function getCarShowImages(): Promise<ResponseData> {
   try {
     const command = new ListObjectsV2Command({
-      Bucket: process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME!,
+      Bucket: process.env.AWS_S3_BUCKET_NAME!,
       Prefix: "Images/Carousel",
     });
     const response = await s3.send(command);
@@ -38,7 +38,7 @@ async function getCarShowImages(): Promise<ResponseData> {
     const urls: string[] = await Promise.all(
       responseContents.map(async (item) => {
         const getObjectParams = {
-          Bucket: process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME!,
+          Bucket: process.env.AWS_S3_BUCKET_NAME!,
           Key: item.Key!,
         };
         const url = await getSignedUrl(
