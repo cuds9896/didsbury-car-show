@@ -39,8 +39,9 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
                     key={index}
                     src={url}
                     alt={"Carousel image " + index}
-                    width={403}
-                    height={227}
+                    width={1041}
+                    height={585}
+                    style={{ width: "100%", height: "auto" }}
                   ></Image>
                 </Suspense>
               </div>

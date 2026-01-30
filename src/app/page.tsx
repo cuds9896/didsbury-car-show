@@ -15,7 +15,7 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center justify-start min-h-screen max-w-full w-3xl pt-8 m-auto mb-8 text-center">
+    <div className="flex flex-col items-center justify-start min-h-full w-full max-w-3xl pt-8 m-auto mb-8 text-center">
       <div className="mx-2 overflow-x-hidden">
         <Link href="/signup">
           <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
@@ -23,7 +23,7 @@ const Home = () => {
           </button>
         </Link>
         <div className="flex md:flex-row flex-col mt-8 gap-2 max-w-full">
-          <p className="rounded-lg bg-neutral-200 text-justify p-4 md:min-w-80">
+          <p className="rounded-lg bg-neutral-200 text-justify p-4 md:flex-1/2 min-w-0">
             {`Welcome to Didsbury car show! Join us for an exciting event
             showcasing a diverse range of vehicles, from classic cars to modern
             marvels. Whether you're a car enthusiast or just looking for a fun
@@ -31,11 +31,11 @@ const Home = () => {
             chance to enjoy a day filled with excitement in aid of North West
             Air Ambulance. We look forward to seeing you there!`}
           </p>
-          <div className="flex rounded-lg bg-neutral-200 py-4 items-center justify-center">
+          <div className="flex rounded-lg bg-neutral-200 py-4 items-center justify-center md:flex-1/2 min-w-0">
             <EmblaCarousel options={{ loop: true }} urls={urls} />
           </div>
         </div>
-        <div className="flex mt-2 rounded-lg bg-neutral-200 flex-row max-w-screen gap-2 p-4">
+        <div className="flex mt-2 rounded-lg bg-neutral-200 flex-row max-w-full gap-2 p-4 min-w-0">
           <div className="flex flex-col gap-4 justify-center mb-4">
             <Image
               src={"/NWAA_logo.png"}
@@ -59,16 +59,16 @@ const Home = () => {
             matters most.`}
           </p>
         </div>
-        <div className="mt-2 p-2 rounded-lg bg-neutral-200 full text-center m-auto">
+        <div className="mt-2 p-2 rounded-lg bg-neutral-200 full text-center m-auto min-w-0">
           <h2 className="text-2xl font-bold mb-4">Event Details</h2>
           <p>Date: July 12, 2026</p>
           <p>Time: 10:00 AM - 4:00 PM</p>
           <p>Location: Didsbury Park, Manchester</p>
         </div>
-        <div className="mt-2 p-2 rounded-lg bg-neutral-200 w-full text-center m-auto">
+        <div className="mt-2 p-2 rounded-lg bg-neutral-200 w-full text-center m-auto min-w-0">
           <h2 className="text-2xl font-bold mb-4">Contact Information</h2>
           <p>
-            For inquiries, please contact us at{" "}
+            For enquiries, please contact us at{" "}
             <a
               href="mailto:didsburycarshow@yahoo.co.uk"
               className="text-blue-600 underline"

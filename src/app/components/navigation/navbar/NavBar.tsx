@@ -15,7 +15,7 @@ const Navbar = () => {
   };
   return (
     <>
-      <div className="w-full h-20 bg-neutral-300 fixed top-0 z-20 max-w-screen">
+      <div className="w-full h-20 bg-neutral-300 fixed top-0 z-20 max-w-full">
         <div className="container mx-auto px-4 h-full">
           <div className="flex justify-between items-center h-full">
             <Link href="/" className="text-white text-2xl font-bold">

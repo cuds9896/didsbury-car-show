@@ -40,13 +40,8 @@ export default function Sidebar({ className, ...props }: SidebarProps) {
               <div className="bg-neutral-300 p-4">
                 <ul className="flex gap-x-6 text-white flex-col">
                   <li>
-                    <Link href="/about">
-                      <p className="text-gray-700">About Us</p>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/Gallery">
-                      <p className="text-gray-700">Gallery</p>
+                    <Link href="/directions">
+                      <p className="text-gray-700">Directions</p>
                     </Link>
                   </li>
                   <li>
