@@ -3,20 +3,23 @@ import React, { useState } from "react";
 import { Rotate as Hamburger } from "hamburger-react";
 import Image from "next/image";
 import { setBurgerMenu } from "@/store/UI";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Link from "next/link";
+import { UIStore } from "@/types/store/UIStore";
+import { StoreInterfaces } from "@/types/store/StoreInterfaces";
 
 const Navbar = () => {
   const dispatch = useDispatch();
-  const [menuOpened, setMenuOpened] = useState(false);
   const handleBreadcrumbToggle = (toggled: boolean) => {
-    setMenuOpened(toggled);
     dispatch(setBurgerMenu(toggled));
   };
+  const showBurgerMenu: UIStore["showBurgerMenu"] = useSelector(
+    (state: StoreInterfaces) => state.ui.showBurgerMenu,
+  );
   return (
     <>
       <div className="w-full h-20 bg-neutral-300 fixed top-0 z-20 max-w-full">
-        <div className="container mx-auto px-4 h-full">
+        <div className="container max-w-3xl mx-auto px-4 h-full">
           <div className="flex justify-between items-center h-full">
             <Link href="/" className="text-white text-2xl font-bold">
               <Image
@@ -27,10 +30,14 @@ const Navbar = () => {
                 height={80}
               />
             </Link>
-            <div className="hidden text-2xl sm:block font-bold">
+            <div className="font-inlander-smooth hidden text-2xl sm:block font-bold ">
               Didsbury Car Show
             </div>
-            <Hamburger toggled={menuOpened} onToggle={handleBreadcrumbToggle} />
+
+            <Hamburger
+              toggled={showBurgerMenu}
+              onToggle={handleBreadcrumbToggle}
+            />
           </div>
         </div>
         <div className="w-full">

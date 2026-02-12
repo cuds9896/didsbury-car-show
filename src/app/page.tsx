@@ -6,6 +6,7 @@ import Image from "next/image";
 
 const Home = () => {
   const [urls, setUrls] = React.useState<string[]>([]);
+  const [initialAnimate, setInitialAnimate] = React.useState(true);
   useEffect(() => {
     fetch("/api/images/")
       .then((res) => res.json())
@@ -14,26 +15,33 @@ const Home = () => {
       });
   }, []);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setInitialAnimate(false);
+    }, 2400);
+  }, []);
+
   return (
     <div className="flex flex-col items-center justify-start min-h-full w-full max-w-3xl pt-8 m-auto mb-8 text-center">
       <div className="mx-2 overflow-x-hidden">
         <Link href="/signup">
-          <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+          <button
+            className={`bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors duration-300 ${initialAnimate ? "animate-bounce" : ""} mt-4`}
+          >
             To register, click here
           </button>
         </Link>
         <div className="flex md:flex-row flex-col mt-8 gap-2 max-w-full">
+          <div className="flex rounded-lg bg-neutral-200 py-4 items-center justify-center md:flex-1/2 min-w-0">
+            <EmblaCarousel options={{ loop: true }} urls={urls} />
+          </div>
           <p className="rounded-lg bg-neutral-200 text-justify p-4 md:flex-1/2 min-w-0">
             {`Welcome to Didsbury car show! Join us for an exciting event
             showcasing a diverse range of vehicles, from classic cars to modern
             marvels. Whether you're a car enthusiast or just looking for a fun
             day out, there's something for everyone. Don't miss out on the
-            chance to enjoy a day filled with excitement in aid of North West
-            Air Ambulance. We look forward to seeing you there!`}
+            chance to enjoy a day filled with excitement. We look forward to seeing you there!`}
           </p>
-          <div className="flex rounded-lg bg-neutral-200 py-4 items-center justify-center md:flex-1/2 min-w-0">
-            <EmblaCarousel options={{ loop: true }} urls={urls} />
-          </div>
         </div>
         <div className="flex mt-2 rounded-lg bg-neutral-200 flex-row max-w-full gap-2 p-4 min-w-0">
           <div className="flex flex-col gap-4 justify-center mb-4">
@@ -73,7 +81,7 @@ const Home = () => {
               href="mailto:didsburycarshow@yahoo.co.uk"
               className="text-blue-600 underline"
             >
-              didsburycarshow@yahoo.co.uk
+              didsburycarshowuk@gmail.com
             </a>
           </p>
         </div>

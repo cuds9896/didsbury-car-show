@@ -1,15 +1,18 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { setBurgerMenu } from "@/store/UI";
+import { useDispatch } from "react-redux";
 
 interface SidebarProps {
   className: string;
 }
 
 export default function Sidebar({ className, ...props }: SidebarProps) {
+  const dispatch = useDispatch();
   return (
     <div
-      className={`fixed w-34 ml-auto right-0 top-20 z-50 flex-row ${className}`}
+      className={`fixed ml-auto right-0 top-20 z-50 flex-row ${className} xl:w-xl`}
       {...props}
     >
       <div className="relative h-8 w-8 bg-neutral-300 z-5">
@@ -37,16 +40,22 @@ export default function Sidebar({ className, ...props }: SidebarProps) {
         <div className="bg-red-600 pb-2 pl-2 rounded-bl-[24px]">
           <div className="bg-orange-400 pb-2 pl-2 rounded-bl-[16px]">
             <div className="bg-amber-400 pb-2 pl-2 rounded-bl-[8px]">
-              <div className="bg-neutral-300 p-4">
-                <ul className="flex gap-x-6 text-white flex-col">
-                  <li>
-                    <Link href="/directions">
-                      <p className="text-gray-700">Directions</p>
+              <div className="bg-neutral-300 p-2">
+                <ul className="flex gap-2 text-white flex-col">
+                  <li className="hover:bg-neutral-400 duration-300 p-2 rounded border-1 border-neutral-400 xl:mr-96">
+                    <Link
+                      href="/directions"
+                      onClick={() => dispatch(setBurgerMenu(false))}
+                    >
+                      <p className="text-gray-700 text-2xl">Directions</p>
                     </Link>
                   </li>
-                  <li>
-                    <Link href="/signup">
-                      <p className="text-gray-700">Sign Up</p>
+                  <li className="hover:bg-neutral-400 duration-300 p-2 rounded border-1 border-neutral-400 xl:mr-96">
+                    <Link
+                      href="/signup"
+                      onClick={() => dispatch(setBurgerMenu(false))}
+                    >
+                      <p className="text-gray-700 text-2xl">Sign Up</p>
                     </Link>
                   </li>
                 </ul>
