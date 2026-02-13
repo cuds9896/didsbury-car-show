@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import { Rotate as Hamburger } from "hamburger-react";
 import Image from "next/image";
 import { setBurgerMenu } from "@/store/UI";

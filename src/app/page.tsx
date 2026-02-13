@@ -16,7 +16,7 @@ const Home = () => {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    setTimeout(() => {
       setInitialAnimate(false);
     }, 2400);
   }, []);
