@@ -34,16 +34,19 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
           {urls &&
             urls.map((url, index) => (
               <div className="embla__slide" key={index}>
-                <Suspense fallback={<Loading />}>
-                  <Image
-                    key={index}
-                    src={url}
-                    alt={"Carousel image " + index}
-                    width={1041}
-                    height={585}
-                    style={{ width: "100%", height: "auto" }}
-                  ></Image>
-                </Suspense>
+                <Image
+                  data-loaded="false"
+                  key={index}
+                  src={url}
+                  alt={"Carousel image " + index}
+                  width={1041}
+                  height={585}
+                  style={{ width: "100%", height: "auto" }}
+                  onLoad={(e) =>
+                    e.currentTarget.setAttribute("data-loaded", "true")
+                  }
+                  className="data-[loaded=false]:animate-pulse bg-gray-300 rounded-lg"
+                ></Image>
               </div>
             ))}
         </div>

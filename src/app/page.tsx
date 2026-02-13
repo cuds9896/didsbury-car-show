@@ -78,7 +78,7 @@ const Home = () => {
           <p>
             For enquiries, please contact us at{" "}
             <a
-              href="mailto:didsburycarshow@yahoo.co.uk"
+              href="mailto:didsburycarshowuk@gmail.com"
               className="text-blue-600 underline"
             >
               didsburycarshowuk@gmail.com

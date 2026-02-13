@@ -11,6 +11,7 @@ interface formType {
   carMakeModel: string;
   club?: string;
   notes?: string;
+  subject?: string;
 }
 
 const SignUpForm = () => {
@@ -78,7 +79,11 @@ const SignUpForm = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget as HTMLFormElement);
-    // Add your form submission logic here (API call, validation, etc.)
+    if (formData.get("subject") !== "") {
+      toast.success("Registered successfully!");
+      setFormSubmitted(true);
+      return;
+    }
 
     const formattedForm = Object.fromEntries([...formData]);
 
@@ -109,7 +114,7 @@ const SignUpForm = () => {
                   htmlFor="firstName"
                   className="block text-sm font-medium text-gray-700"
                 >
-                  First Name
+                  First Name*
                 </label>
                 <input
                   type="text"
@@ -125,7 +130,7 @@ const SignUpForm = () => {
                   htmlFor="surname"
                   className="block text-sm font-medium text-gray-700"
                 >
-                  Surname
+                  Surname*
                 </label>
                 <input
                   type="surname"
@@ -142,7 +147,7 @@ const SignUpForm = () => {
                 htmlFor="email"
                 className="block text-sm font-medium text-gray-700"
               >
-                Email Address
+                Email Addres*
               </label>
               <input
                 type="email"
@@ -158,7 +163,7 @@ const SignUpForm = () => {
                 htmlFor="carMakeModel"
                 className="block text-sm font-medium text-gray-700"
               >
-                Car Make &amp; Model
+                Car Make &amp; Model*
               </label>
               <input
                 type="text"
@@ -194,6 +199,21 @@ const SignUpForm = () => {
               <textarea
                 id="notes"
                 name="notes"
+                rows={4}
+                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y"
+              />
+            </div>
+
+            <div className="absolute -z-10 mt-4 z">
+              <label
+                htmlFor="subject"
+                className="block text-sm font-medium text-gray-700"
+              >
+                Subject
+              </label>
+              <textarea
+                id="subject"
+                name="subject"
                 rows={4}
                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y"
               />
