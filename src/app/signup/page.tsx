@@ -31,12 +31,13 @@ const SignUpForm = () => {
         ])
         .then((response) => {
           if (response?.status) {
+            console.log(response);
             if (response.status === 409) {
               toast.error("This email address is already registered.");
               return;
             }
           }
-          if (response.status != 400) {
+          if (response.error) {
             toast.error(
               "There was an error submitting the form. Please try again.",
             );
