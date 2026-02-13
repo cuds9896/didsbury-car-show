@@ -21,7 +21,13 @@ const Navbar = () => {
       <div className="w-full h-20 bg-neutral-300 fixed top-0 z-20 max-w-full">
         <div className="container max-w-3xl mx-auto px-4 h-full">
           <div className="flex justify-between items-center h-full">
-            <Link href="/" className="text-white text-2xl font-bold">
+            <Link
+              href="/"
+              className="text-white text-2xl font-bold"
+              onClick={() => {
+                handleBreadcrumbToggle(false);
+              }}
+            >
               <Image
                 className="dark:invert"
                 src="/logo.png"
