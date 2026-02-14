@@ -36,7 +36,7 @@ const Navbar = () => {
                 height={80}
               />
             </Link>
-            <div className="font-inlander-smooth hidden text-2xl sm:block font-bold ">
+            <div className="font-inlander-smooth text-xl sm:text-2xl block">
               Didsbury Car Show
             </div>
 
