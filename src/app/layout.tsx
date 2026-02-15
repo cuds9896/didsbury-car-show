@@ -22,12 +22,10 @@ const inlanderSmooth = localFont({
 export const metadata: Metadata = {
   title: "Didsbury Car Show",
   description: "Didsbury Car Show 2026 - Register your car today!",
-  other: {
-    name: "google-site-verification",
-    content: "ylneYg3s9rLYl9hDenacn3PZI3ZV6W4BkgOkboqDW1E",
+  verification: {
+    google: "ylneYg3s9rLYl9hDenacn3PZI3ZV6W4BkgOkboqDW1E",
   },
 };
-
 export default function RootLayout({
   children,
 }: Readonly<{
