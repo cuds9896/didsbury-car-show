@@ -147,7 +147,7 @@ const SignUpForm = () => {
                 htmlFor="email"
                 className="block text-sm font-medium text-gray-700"
               >
-                Email Addres*
+                Email Address*
               </label>
               <input
                 type="email"
