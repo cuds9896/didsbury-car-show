@@ -97,7 +97,7 @@ const SignUpForm = () => {
           <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">
             Sign Up
           </h1>
-          <span className="block mb-8 text-gray-700 text-center">
+          <span className="block mb-8 text-gray-700 text-center text-balance">
             If you would like to show your car, please enter your details into
             the form below. If you are part of a club stand, please include your
             club name in the relevant field and add the number of cars in the
