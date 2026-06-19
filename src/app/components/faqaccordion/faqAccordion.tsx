@@ -4,7 +4,7 @@ import React, { useId, useState } from "react";
 
 type FAQAccordionProps = {
   question: string;
-  answer: string;
+  answer: string | string[];
 };
 
 export default function FAQAccordion({ question, answer }: FAQAccordionProps) {
@@ -33,7 +33,11 @@ export default function FAQAccordion({ question, answer }: FAQAccordionProps) {
         role="region"
         className={`px-5 pb-5  text-slate-700 transition-all duration-200 ${open ? "" : "hidden"}`}
       >
-        <p>{answer}</p>
+        {Array.isArray(answer) ? (
+          answer.map((item, index) => <p key={index}>{item}</p>)
+        ) : (
+          <p>{answer}</p>
+        )}
       </div>
     </div>
   );
