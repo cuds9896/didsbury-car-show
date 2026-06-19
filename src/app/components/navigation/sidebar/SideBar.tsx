@@ -58,6 +58,14 @@ export default function Sidebar({ className, ...props }: SidebarProps) {
                       <p className="text-gray-700 text-2xl">Sign Up</p>
                     </Link>
                   </li>
+                  <li className="hover:bg-neutral-400 duration-300 p-2 rounded border-1 border-neutral-400 xl:mr-96">
+                    <Link
+                      href="/faq"
+                      onClick={() => dispatch(setBurgerMenu(false))}
+                    >
+                      <p className="text-gray-700 text-2xl">FAQ</p>
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </div>
