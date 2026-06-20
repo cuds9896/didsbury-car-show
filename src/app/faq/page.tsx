@@ -10,7 +10,7 @@ const faqs = [
   },
   {
     question: "What time does the event start?",
-    answer: "The show opens for spectators at 9:00 AM and runs until 4:00 PM.",
+    answer: "The show opens for spectators at 10:00 AM and runs until 4:00 PM.",
   },
   {
     question: "How do I sign up as a club?",
