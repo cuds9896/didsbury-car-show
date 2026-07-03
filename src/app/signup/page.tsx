@@ -15,7 +15,7 @@ interface formType {
 }
 
 const SignUpForm = () => {
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  /*   const [formSubmitted, setFormSubmitted] = useState(false);
   const sendForm = async (formData: formType) => {
     try {
       await supabase
@@ -74,9 +74,9 @@ const SignUpForm = () => {
           console.error(error);
         },
       );
-  };
+  }; */
 
-  const handleSubmit = (e: React.FormEvent) => {
+  /* const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget as HTMLFormElement);
     if (formData.get("subject") !== "") {
@@ -88,10 +88,14 @@ const SignUpForm = () => {
     const formattedForm = Object.fromEntries([...formData]);
 
     sendForm(formattedForm as unknown as formType);
-  };
+  }; */
 
   return (
     <div className="flex flex-col items-center min-h-screen py-12 bg-neutral-300">
+      <span className="text-3xl font-bold text-gray-800">
+        Sign ups are now closed, see you there!
+      </span>
+      {/* 
       {!formSubmitted && (
         <div className="w-full max-w-3xl px-4">
           <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">
@@ -234,7 +238,7 @@ const SignUpForm = () => {
             Thank you for registering!
           </h2>
         </div>
-      )}
+      )} */}
       <ToastContainer position="bottom-right" />
     </div>
   );
