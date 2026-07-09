@@ -37,7 +37,7 @@ const faqs = [
   {
     question: "Can i turn up on the day to display my car?",
     answer:
-      "Yes, but we cannot guarantee a space will be available, so please try to register in advance.",
+      "All cars must be registered to display.",
   },
 ];
 
