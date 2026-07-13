@@ -93,7 +93,7 @@ const SignUpForm = () => {
   return (
     <div className="flex flex-col items-center min-h-screen py-12 bg-neutral-300">
       <span className="text-3xl font-bold text-gray-800">
-        Sign ups are now closed, see you there!
+        Thanks for coming! Stay tuned for updates for next year!
       </span>
       {/* 
       {!formSubmitted && (
