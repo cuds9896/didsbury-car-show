@@ -35,7 +35,7 @@ const doors = [
   },
   {
     title: "Directions",
-    text: "Didsbury Park, on foot if you can",
+    text: "Didsbury Park, please park considerately and head to the park on foot",
     button: "Find us",
     href: "/#directions",
     photo: photos.militaryVehicles,
@@ -44,7 +44,7 @@ const doors = [
   },
   {
     title: "Support",
-    text: "Air ambulance and blood bikes",
+    text: "North West Air ambulance and Manchester Blood Bikes",
     button: "Our charities",
     href: "/#charity",
     photo: photos.miniMoke,
@@ -195,10 +195,10 @@ export default function Home() {
             </h2>
             <p>
               Our car show brings the community together to celebrate great cars
-              while making a real difference. All donations help fund life-saving
-              emergency transport and vital medical deliveries across our
-              region. Join us and support the heroes who are there when it
-              matters most.
+              while making a real difference. All donations help fund
+              life-saving emergency transport and vital medical deliveries
+              across our region. Join us and support the heroes who are there
+              when it matters most.
             </p>
           </div>
         </div>
