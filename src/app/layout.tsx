@@ -1,42 +1,44 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caprasimo, Jost } from "next/font/google";
 import "./globals.css";
-import { Providers } from "./providers";
-import localFont from "next/font/local";
+import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const caprasimo = Caprasimo({
+  variable: "--font-caprasimo",
+  weight: "400",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
-});
-
-const inlanderSmooth = localFont({
-  variable: "--font-inlander-smooth",
-  src: "../../public/fonts/InlanderSmooth.otf",
 });
 
 export const metadata: Metadata = {
   title: "Didsbury Car Show",
-  description: "Didsbury Car Show 2026 - Register your car today!",
+  description:
+    "Didsbury Car Show, Sunday 11 July 2027 at Didsbury Park, Manchester. Free admission. Free to display.",
   verification: {
     google: "ylneYg3s9rLYl9hDenacn3PZI3ZV6W4BkgOkboqDW1E",
   },
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${inlanderSmooth.variable} antialiased bg-neutral-300`}
-      >
-        <Providers>{children}</Providers>
+    <html
+      lang="en-GB"
+      data-scroll-behavior="smooth"
+      className={`${caprasimo.variable} ${jost.variable}`}
+    >
+      <body>
+        <Header />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );
