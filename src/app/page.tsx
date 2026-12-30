@@ -44,7 +44,7 @@ const doors = [
   },
   {
     title: "Support",
-    text: "North West Air ambulance and Manchester Blood Bikes",
+    text: "North West Air Ambulance and Greater Manchester Blood Bikes",
     button: "Our charities",
     href: "/#charity",
     photo: photos.miniMoke,
@@ -170,7 +170,7 @@ export default function Home() {
             )}
           </div>
           <ul>
-            <li>{faqs.register.answer}</li>
+            {registrationOpen && <li>{faqs.register.answer}</li>}
             <li>{faqs.arrive.answer}</li>
             <li>{faqs.day.answer}</li>
           </ul>
