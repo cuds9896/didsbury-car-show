@@ -1,8 +1,16 @@
 "use client";
 import Image from "next/image";
-import { KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
+import {
+  CSSProperties,
+  KeyboardEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { slideshow } from "@/content/photos";
 import Palms from "../Palms";
+import { useMagnet } from "./useMagnet";
 
 const count = slideshow.length;
 const WHEEL_RADIUS = 0.082; // as a share of the car's width
@@ -10,17 +18,18 @@ const WHEEL_RADIUS = 0.082; // as a share of the car's width
 // A native scroller with a car below it that drives to the current photo's stop.
 export default function Slideshow() {
   const [current, setCurrent] = useState(0);
+  const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const coast = useRef<HTMLDivElement>(null);
   const road = useRef<HTMLDivElement>(null);
   const stops = useRef<HTMLDivElement>(null);
   const car = useRef<SVGSVGElement>(null);
 
+  useMagnet(section);
+
+  // How far the track scrolls from one photo to the next
   const step = () => {
-    const [first, second] = Array.from(
-      track.current!.children,
-    ) as HTMLElement[];
-    return second.offsetLeft - first.offsetLeft;
+    const { scrollWidth, clientWidth } = track.current!;
+    return (scrollWidth - clientWidth) / (count - 1);
   };
 
   const goTo = useCallback((index: number) => {
@@ -58,8 +67,8 @@ export default function Slideshow() {
       const angle = (-distance / (width * WHEEL_RADIUS)) * (180 / Math.PI);
       wheels.forEach((w) => w.setAttribute("transform", `rotate(${angle})`));
 
-      // The sun sets as you reach the last photo.
-      coast.current!.style.setProperty("--p", `${position / (count - 1)}`);
+      // The sun sets, and the sky deepens, as you reach the last photo.
+      section.current!.style.setProperty("--p", `${position / (count - 1)}`);
       setCurrent(Math.round(position));
     };
 
@@ -80,7 +89,12 @@ export default function Slideshow() {
   };
 
   return (
-    <section className="photos" id="photos" aria-label="Photos from the show">
+    <section
+      className="photos"
+      id="photos"
+      aria-label="Photos from the show"
+      ref={section}
+    >
       <div className="wrap photos-head">
         <h2 className="heading">From classic cars to modern marvels</h2>
         <div className="arrows">
@@ -113,17 +127,18 @@ export default function Slideshow() {
         aria-label="Photo slideshow"
         onKeyDown={onKeyDown}
       >
-        {slideshow.map(({ src, alt }) => (
+        {slideshow.map(({ src, alt }, i) => (
           <Image
             key={src.src}
             src={src}
             alt={alt}
             sizes="(max-width: 820px) 100vw, 1080px"
+            style={{ "--at": i / (count - 1) } as CSSProperties}
           />
         ))}
       </div>
 
-      <div className="coast" ref={coast}>
+      <div className="coast">
         <div className="sunset" />
         <div className="water" />
         <Palms
