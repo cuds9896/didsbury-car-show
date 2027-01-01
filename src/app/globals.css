@@ -724,6 +724,12 @@ p {
 .site-footer a {
   text-decoration: underline;
 }
+.site-credit {
+  padding: 14px 20px;
+  border-top: 1px solid rgb(247 232 200 / 0.3);
+  text-align: center;
+  font-size: 0.9rem;
+}
 
 /* ---------- Single pages ---------- */
 .page {

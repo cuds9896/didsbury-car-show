@@ -17,6 +17,16 @@ export default function Footer() {
           <a href={`mailto:${show.email}`}>{show.email}</a>
         </p>
       </div>
+      <div className="site-credit">
+        Website made by{" "}
+        <a
+          href="https://vetrinawebdesign.co.uk"
+          target="_blank"
+          rel="noopener"
+        >
+          Vetrina web design
+        </a>
+      </div>
     </footer>
   );
 }
